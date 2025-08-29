@@ -19,17 +19,21 @@ if(!geoData.results || geoData.results.length===0 ){
   alert("city not found")
   return;
 }
+
 const{latitude,longitude,name,country}=geoData.results[0]
 
 const weatherResult=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=auto`)
   const weatherData=await weatherResult.json();
   setWeather({...weatherData.current_weather,name,country})
   setForecast(weatherData.daily)
+  setCity("")
+ 
   }
   catch(err)
   {
     console.log(err)
   }
+   
 }
 
   return (
@@ -39,6 +43,7 @@ const weatherResult=await fetch(`https://api.open-meteo.com/v1/forecast?latitude
 <input type="text"
  placeholder='please enter a city'
   className='px-4 py-2 rounded-lg text-gray-900 focus:outline-none '
+  value={city}
   onChange={(e)=>setCity(e.target.value)}
   />
 
